@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>熊昕然 · Xinran Xiong — athebear</title>
-  <meta name="description" content="熊昕然，来自北京航空航天大学。这里收录我对多模态推理、编程智能体和检索系统的开源贡献，以及图文记忆项目、互动课程与研究笔记。">
+  <meta name="description" content="熊昕然，来自北京航空航天大学。这里收录我对多模态推理、编程智能体和检索系统的开源贡献，以及 4K 生图对比、图文记忆项目和研究笔记。">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Xinran Xiong · 熊昕然">
   <meta property="og:description" content="Open-source contributions, multimodal AI projects and notes on coding agents.">
@@ -14,8 +14,8 @@
   <link rel="canonical" href="https://athebear.com/homepage/">
   <link rel="icon" type="image/png" href="assets/bear.png">
   <link rel="preload" href="assets/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="home.js"></script>
+  <link rel="stylesheet" href="style.css?v=flight1">
+  <script defer src="home.js?v=flight1"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -32,29 +32,82 @@
   <header class="wrap mast">
     <a href="#top" class="brand"><img src="assets/bear.png" width="40" height="34" alt="">athebear</a>
     <nav aria-label="Navigation">
-      <a href="#contributions" data-en="Open source">开源贡献</a>
-      <a href="#projects" data-en="Projects">个人项目</a>
+      <a href="#projects" data-en="Projects">项目</a>
+      <a href="#contributions"><span class="nav-full" data-en="Open source">开源贡献</span><span class="nav-compact" lang="en">PRs</span></a>
       <a href="#writing" data-en="Writing">笔记</a>
     </nav>
-    <button class="language" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    <div class="settings">
+      <button class="theme" type="button" aria-label="切换到夜景" hidden>
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><path d="M17 3v6m-3-3h6"/></svg>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button class="language" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+    </div>
   </header>
 
   <main class="wrap" id="main">
+    <picture class="panorama">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/flight-night.svg">
+      <img src="assets/flight-day.svg" width="1440" height="516" fetchpriority="high" alt="蓝熊驾着小飞机飞过北京，列车正穿过河面上的桥。">
+    </picture>
     <section class="intro" aria-labelledby="person-name">
       <div class="bio">
-        <h1 id="person-name" lang="en">Xinran Xiong</h1>
-        <p class="identity" data-en="Student at Beihang University">熊昕然，北京航空航天大学在读</p>
-        <p class="interests" data-en="I study how vision-language models read images. I’m also building a coding agent from scratch. Some debugging sessions turn into notes and others into pull requests.">我研究视觉语言模型如何读图，也在从零写一个编程智能体。调试中遇到的问题，有些写成了笔记，有些变成了 PR。</p>
+        <div class="identity">
+          <h1 id="person-name" data-en="Xinran Xiong">熊昕然</h1>
+          <span data-en="Student at Beihang University">北京航空航天大学在读</span>
+        </div>
+        <p class="interests" data-en="I study how vision-language models read images and build tools that let agents retrieve the original evidence. Right now I’m writing a coding agent from scratch.">我研究视觉语言模型怎么读图，也在做能让智能体找回原图和原文的检索工具。最近，我在从零写一个编程智能体。</p>
         <div class="contacts">
           <a href="https://github.com/Thebearcoding"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           <a href="https://athebear.com/"><svg aria-hidden="true"><use href="#book"/></svg><span data-en="Blog">个人博客</span></a>
           <a href="mailto:hello@athebear.me"><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Email">邮件</span></a>
         </div>
       </div>
-      <img class="portrait" src="assets/xinran.jpg" width="460" height="460" alt="" fetchpriority="high">
+      <img class="portrait" src="assets/xinran.jpg" width="460" height="460" alt="">
     </section>
 
-    <section id="contributions" aria-labelledby="oss">
+    <section id="projects" aria-labelledby="project-label">
+      <div class="section-head">
+        <h2 id="project-label" data-en="Selected projects">精选项目</h2>
+        <a class="more" href="https://github.com/Thebearcoding?tab=repositories"><span data-en="All repositories">全部仓库</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <ul class="showcase">
+        <li>
+          <h3><a href="https://wu-jintao.github.io/MiniMax-H3-Ascend-Optimization/zh/">
+            <img src="assets/minimax.svg" width="756" height="324" alt="">
+            <span data-en="MiniMax-H3 · 4K images on Ascend">MiniMax-H3 · 昇腾 4K 生图</span>
+          </a></h3>
+          <p data-en="I built an interactive comparison of 4K images generated on Ascend A3. Drag the divider to inspect fine details before and after each inference change.">我把昇腾 A3 实际生成的 4K 图片做成了交互对比页。拖动分隔线，就能看清推理优化前后的画面细节。</p>
+          <div class="actions">
+            <a class="more" href="https://wu-jintao.github.io/MiniMax-H3-Ascend-Optimization/zh/"><span data-en="Compare images">对比原图</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="more" href="https://github.com/wu-jintao/MiniMax-H3-Ascend-Optimization/pull/1"><span data-en="Merged PR #1">已合并 PR #1</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </li>
+        <li>
+          <h3><a href="https://github.com/Thebearcoding/amc-evidence-memory">
+            <img src="assets/evidence.svg" width="756" height="324" alt="">
+            EvidenceWeave Memory
+          </a></h3>
+          <p data-en="A memory service for agents that runs on a CPU. It retrieves the original image and text from past conversations so you can check what an answer is based on.">给智能体做的图文记忆服务。在 CPU 上检索历史对话和图片，返回原文与原图，方便核对回答的依据。</p>
+          <div class="actions">
+            <a class="more" href="https://github.com/Thebearcoding/amc-evidence-memory#method"><span data-en="Retrieval method">检索方法</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="more" href="https://github.com/Thebearcoding/amc-evidence-memory"><span data-en="Source code">项目源码</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </li>
+      </ul>
+      <ul class="projects">
+        <li>
+          <div>
+            <h3><a href="https://github.com/Thebearcoding/minimind-v-course" data-en="MiniMind-V · Vision and language">MiniMind-V 视觉语言模型</a></h3>
+            <p data-en="12 interactive lessons on how a 65M-parameter model encodes images, connects them to text and learns to answer questions.">用 12 节互动课拆解一个 65M 参数的模型，看图像如何变成向量，再接入语言模型。</p>
+          </div>
+          <a class="more" href="https://athebear.com/minimind-v-course/course/"><span data-en="Start course">开始学习</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </li>
+      </ul>
+      <p class="credit" data-en="The interactive MiniMind-V course is in Chinese and was generated with Claude.">MiniMind-V 中文互动课程由 Claude 生成。</p>
+    </section>
+
+    <section id="contributions" class="later" aria-labelledby="oss">
       <div class="section-head">
         <h2 id="oss" data-en="Open source">开源贡献</h2>
         <div class="filters" role="group" aria-label="按合并状态筛选" hidden>
@@ -64,33 +117,9 @@
         </div>
       </div>
       <div class="repositories">
-        <article data-state="merged">
-          <div class="repo-top">
-            <svg class="mark ocean" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 16 2 2 4-5"/></svg>
-            <h3><a href="https://github.com/Tencent/WeKnora"><span>Tencent / </span>WeKnora</a></h3>
-            <a class="stars" href="https://github.com/Tencent/WeKnora" aria-label="WeKnora · 39,700 GitHub stars"><svg aria-hidden="true"><use href="#star"/></svg>39.7k</a>
-          </div>
-          <p data-en="Fixed missing messages and errors in streamed replies when the server omits the SSE event name.">修复流式回复丢消息的问题。即使服务器省略事件名，客户端也能收到正文和错误提示。</p>
-          <div class="prs">
-            <span><svg aria-hidden="true"><use href="#merged"/></svg><span data-en="Merged">已合并</span></span>
-            <a href="https://github.com/Tencent/WeKnora/pull/4956" aria-label="WeKnora PR 4956">#4956</a>
-          </div>
-        </article>
-        <article data-state="merged">
-          <div class="repo-top">
-            <svg class="mark iris" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/><path d="m10.7 9.3 3.8 2.7-3.8 2.7Z" fill="currentColor" stroke="none"/></svg>
-            <h3><a href="https://github.com/openfilm/openfilm"><span>openfilm / </span>openfilm</a></h3>
-            <a class="stars" href="https://github.com/openfilm/openfilm" aria-label="openfilm · 10,913 GitHub stars"><svg aria-hidden="true"><use href="#star"/></svg>10.9k</a>
-          </div>
-          <p data-en="Corrected voice-over timing, prevented concurrent imports from overwriting files and made linked folders available offline.">修正配音时长，避免同名素材同时导入时相互覆盖，并让链接目录里的素材可以离线使用。</p>
-          <div class="prs">
-            <span><svg aria-hidden="true"><use href="#merged"/></svg><span data-en="Merged">已合并</span></span>
-            <a href="https://github.com/openfilm/openfilm/pull/27" aria-label="openfilm PR 27">#27</a> <a href="https://github.com/openfilm/openfilm/pull/28" aria-label="openfilm PR 28">#28</a> <a href="https://github.com/openfilm/openfilm/pull/29" aria-label="openfilm PR 29">#29</a>
-          </div>
-        </article>
         <article data-state="open">
           <div class="repo-top">
-            <svg class="mark sun" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+            <img class="mark" src="assets/pr-accelerator.svg" width="36" height="36" alt="">
             <h3><a href="https://github.com/vllm-project/vllm-omni"><span>vllm-project / </span>vllm-omni</a></h3>
             <a class="stars" href="https://github.com/vllm-project/vllm-omni" aria-label="vllm-omni · 8,394 GitHub stars"><svg aria-hidden="true"><use href="#star"/></svg>8.4k</a>
           </div>
@@ -102,7 +131,19 @@
         </article>
         <article data-state="merged">
           <div class="repo-top">
-            <svg class="mark sea" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 5.7 5.7M7 10h6m-4 3h2m-4-6h6"/></svg>
+            <img class="mark" src="assets/pr-stream.svg" width="36" height="36" alt="">
+            <h3><a href="https://github.com/Tencent/WeKnora"><span>Tencent / </span>WeKnora</a></h3>
+            <a class="stars" href="https://github.com/Tencent/WeKnora" aria-label="WeKnora · 39,700 GitHub stars"><svg aria-hidden="true"><use href="#star"/></svg>39.7k</a>
+          </div>
+          <p data-en="Fixed missing messages and errors in streamed replies when the server omits the SSE event name.">修复流式回复丢消息的问题。即使服务器省略事件名，客户端也能收到正文和错误提示。</p>
+          <div class="prs">
+            <span><svg aria-hidden="true"><use href="#merged"/></svg><span data-en="Merged">已合并</span></span>
+            <a href="https://github.com/Tencent/WeKnora/pull/4956" aria-label="WeKnora PR 4956">#4956</a>
+          </div>
+        </article>
+        <article data-state="merged">
+          <div class="repo-top">
+            <img class="mark" src="assets/pr-search.svg" width="36" height="36" alt="">
             <h3><a href="https://github.com/RUC-NLPIR/FlashRAG"><span>RUC-NLPIR / </span>FlashRAG</a></h3>
             <a class="stars" href="https://github.com/RUC-NLPIR/FlashRAG" aria-label="FlashRAG · 3,631 GitHub stars"><svg aria-hidden="true"><use href="#star"/></svg>3.6k</a>
           </div>
@@ -114,19 +155,7 @@
         </article>
         <article data-state="merged">
           <div class="repo-top">
-            <svg class="mark rose" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7H7l2-3h6l2 3h3.5A1.5 1.5 0 0 1 22 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-10A1.5 1.5 0 0 1 3.5 7Z"/><circle cx="12" cy="13" r="4"/><path d="M18.5 10h.1"/></svg>
-            <h3><a href="https://github.com/QAQLeonard/a7c2-tools"><span>QAQLeonard / </span>a7c2-tools</a></h3>
-            <a class="stars" href="https://github.com/QAQLeonard/a7c2-tools" aria-label="a7c2-tools · 1,504 GitHub stars"><svg aria-hidden="true"><use href="#star"/></svg>1.5k</a>
-          </div>
-          <p data-en="Made the offline converter detect changes to camera calibration files even when their paths stay the same.">替换相机校准文件后，即使文件名不变，离线转换工具也能识别内容变化，避免沿用旧的计算结果。</p>
-          <div class="prs">
-            <span><svg aria-hidden="true"><use href="#merged"/></svg><span data-en="Merged">已合并</span></span>
-            <a href="https://github.com/QAQLeonard/a7c2-tools/pull/35" aria-label="a7c2-tools PR 35">#35</a>
-          </div>
-        </article>
-        <article data-state="merged">
-          <div class="repo-top">
-            <svg class="mark sky" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6.5 9 3 3-3 3M13 15h4.5"/></svg>
+            <img class="mark" src="assets/pr-terminal.svg" width="36" height="36" alt="">
             <h3><a href="https://github.com/baocode-dev/baocode"><span>baocode-dev / </span>baocode</a></h3>
             <a class="stars" href="https://github.com/baocode-dev/baocode" aria-label="baocode · 1,131 GitHub stars"><svg aria-hidden="true"><use href="#star"/></svg>1.1k</a>
           </div>
@@ -134,6 +163,18 @@
           <div class="prs">
             <span><svg aria-hidden="true"><use href="#merged"/></svg><span data-en="Merged">已合并</span></span>
             <a href="https://github.com/baocode-dev/baocode/pull/437" aria-label="baocode PR 437">#437</a>
+          </div>
+        </article>
+        <article data-state="merged">
+          <div class="repo-top">
+            <img class="mark" src="assets/pr-editor.svg" width="36" height="36" alt="">
+            <h3><a href="https://github.com/openfilm/openfilm"><span>openfilm / </span>openfilm</a></h3>
+            <a class="stars" href="https://github.com/openfilm/openfilm" aria-label="openfilm · 10,913 GitHub stars"><svg aria-hidden="true"><use href="#star"/></svg>10.9k</a>
+          </div>
+          <p data-en="In the AI video editor, I corrected voice-over timing, prevented concurrent imports from overwriting files and made linked folders available offline.">在 AI 视频编辑器里修正配音时长，避免同名素材同时导入时相互覆盖，并让链接目录里的素材可以离线使用。</p>
+          <div class="prs">
+            <span><svg aria-hidden="true"><use href="#merged"/></svg><span data-en="Merged">已合并</span></span>
+            <a href="https://github.com/openfilm/openfilm/pull/27" aria-label="openfilm PR 27">#27</a> <a href="https://github.com/openfilm/openfilm/pull/28" aria-label="openfilm PR 28">#28</a> <a href="https://github.com/openfilm/openfilm/pull/29" aria-label="openfilm PR 29">#29</a>
           </div>
         </article>
       </div>
@@ -144,42 +185,15 @@
       <span id="count" class="sr-only" role="status"></span>
     </section>
 
-    <section id="projects" class="later" aria-labelledby="project-label">
-      <div class="section-head">
-        <h2 id="project-label" data-en="Personal projects">个人项目</h2>
-        <a class="more" href="https://github.com/Thebearcoding?tab=repositories"><span data-en="All repositories">全部仓库</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-      </div>
-      <ul class="projects">
-        <li>
-          <div>
-            <h3><a href="https://github.com/Thebearcoding/amc-evidence-memory">EvidenceWeave Memory</a></h3>
-            <p data-en="A CPU-based memory service that retrieves original images and text as evidence for an agent’s answers.">在 CPU 上检索文本和图像，保留原始证据，方便核对智能体回答的依据。</p>
-          </div>
-          <a class="more" href="https://github.com/Thebearcoding/amc-evidence-memory"><span data-en="Source">看源码</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-        </li>
-        <li>
-          <div>
-            <h3><a href="https://github.com/Thebearcoding/minimind-v-course" data-en="MiniMind-V · Vision and language">MiniMind-V 视觉语言模型</a></h3>
-            <p data-en="12 interactive lessons on how a 65M-parameter model encodes images, connects them to text and learns to answer questions.">用 12 节互动课拆解一个 65M 参数的模型，看图像如何变成向量，再接入语言模型。</p>
-          </div>
-          <a class="more" href="https://athebear.com/minimind-v-course/course/"><span data-en="Start course">开始学习</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </li>
-        <li>
-          <div>
-            <h3><a href="https://github.com/Thebearcoding/defect-detection-course" data-en="Industrial defect detection">工业缺陷检测</a></h3>
-            <p data-en="13 lessons with over 30 demos. Slide a convolution kernel across an image or see how PatchCore scores an anomaly.">13 节课，30 多个交互演示。手动滑动卷积核，试试 PatchCore 如何给图像中的异常打分。</p>
-          </div>
-          <a class="more" href="https://athebear.com/defect-detection-course/"><span data-en="Start course">开始学习</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </li>
-      </ul>
-      <p class="credit" data-en="Both interactive courses are in Chinese and were generated with Claude.">两套中文互动课程由 Claude 生成。</p>
-    </section>
-
     <section id="writing" class="later" aria-labelledby="notes-label">
       <div class="section-head">
         <h2 id="notes-label" data-en="Selected notes">笔记选读</h2>
         <a class="more" href="https://athebear.com/notes/"><span data-en="All notes">全部笔记</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
+      <a class="terminal" href="https://athebear.com/notes/agent-eng-roadmap/">
+        <img src="assets/typing.svg" alt="" width="640" height="44" loading="lazy">
+        <img src="assets/hero.svg" alt="Agent 终端动画，打开编程智能体学习路线" width="880" height="320" loading="lazy">
+      </a>
       <ul class="writing">
         <li><a href="https://athebear.com/notes/lcc-s08-context-compact/"><span data-en="Context">上下文压缩</span><strong data-en="Why did 24 requests send nearly 900,000 characters after compaction?">压缩上下文后，为什么 24 次请求还是发出了近 90 万个字符？</strong><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
         <li><a href="https://athebear.com/notes/lcc-s11-background-tasks/"><span data-en="Agents">后台任务</span><strong data-en="The command finished. Why hasn’t the agent seen the result?">命令早就跑完了，为什么智能体还没看到结果？</strong><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
@@ -187,6 +201,10 @@
       </ul>
       <p class="credit"><span data-en="The first two notes are based on ">前两篇笔记转载自 </span><a href="https://github.com/shareAI-lab/learn-claude-code">learn-claude-code</a><span data-en=". Claude Code wrote the walkthroughs and experiment logs. All notes are in Chinese.">，导读和运行记录由 Claude Code 撰写。</span></p>
     </section>
+    <details class="flight">
+      <summary><span data-en="Blue Bear’s night flight">蓝熊的夜航</span><span class="stars-pixel" aria-hidden="true">✦ · ✧ · ✦</span></summary>
+      <img src="assets/star-flight.svg" width="1440" height="330" loading="lazy" alt="蓝熊驾驶飞船飞过行星，接住三颗星星。">
+    </details>
   </main>
 
   <footer class="wrap">
