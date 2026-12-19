@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" role="img" aria-label="Athebear: an agent terminal that reads the profile, the 17 harness notes, and the harness being built">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" role="img" aria-label="Athebear’s terminal showing multimodal inference, 17 agent harness notes and MiniMax-H3 on Ascend A3">
 <title>Athebear</title>
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#CFE5F7"/><stop offset=".55" stop-color="#E8F3FC"/><stop offset="1" stop-color="#F7FBFE"/></linearGradient>
@@ -36,7 +36,7 @@
 <text class="t tool l" style="animation-name:l3" x="364" y="168">&gt; glob       notes/lcc-s*.md</text>
 <text class="t out l" style="animation-name:l4" x="364" y="190">  17 notes, every lesson run for real</text>
 <text class="t tool l" style="animation-name:l5" x="364" y="212">&gt; bash       cat now.txt</text>
-<text class="t out l" style="animation-name:l6" x="364" y="234">  building my own harness, piece by piece</text>
+<text class="t out l" style="animation-name:l6" x="364" y="234">  MiniMax-H3 on Ascend A3 · 4K image inference</text>
 <text class="t end l" style="animation-name:l7" x="364" y="256">no tool_use left, loop ends.</text>
 </g>
 </svg>
